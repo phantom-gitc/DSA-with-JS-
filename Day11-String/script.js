@@ -588,3 +588,15 @@ function countSubstringOccurrences(str, substring) {
 
 console.log("Q34:", countSubstringOccurrences("banana", "ana")); // 2
 console.log("Q34:", countSubstringOccurrences("hello", "ll"));   // 1
+
+
+// Q35: Check if one string is a rotation of another
+function isStringRotation(str1, str2) {
+  if (str1.length !== str2.length) return false;
+
+  return (str1 + str1).includes(str2);
+}
+
+console.log("Q35:", isStringRotation("rotation", "tionrota")); // true
+console.log("Q35:", isStringRotation("hello", "lohel"));       // true
+console.log("Q35:", isStringRotation("hello", "world"));       // false
