@@ -600,3 +600,35 @@ function isStringRotation(str1, str2) {
 console.log("Q35:", isStringRotation("rotation", "tionrota")); // true
 console.log("Q35:", isStringRotation("hello", "lohel"));       // true
 console.log("Q35:", isStringRotation("hello", "world"));       // false
+
+
+// Q36: Check if two strings are anagrams
+function areAnagrams(str1, str2) {
+  let normalized1 = str1.toLowerCase().replace(/\s/g, "");
+  let normalized2 = str2.toLowerCase().replace(/\s/g, "");
+
+  if (normalized1.length !== normalized2.length) return false;
+
+  let charCounts = new Map();
+
+  for (let i = 0; i < normalized1.length; i++) {
+    let ch = normalized1[i];
+    charCounts.set(ch, (charCounts.get(ch) || 0) + 1);
+  }
+
+  for (let i = 0; i < normalized2.length; i++) {
+    let ch = normalized2[i];
+    if (!charCounts.has(ch)) return false;
+
+    charCounts.set(ch, charCounts.get(ch) - 1);
+    if (charCounts.get(ch) === 0) {
+      charCounts.delete(ch);
+    }
+  }
+
+  return charCounts.size === 0;
+}
+
+console.log("Q36:", areAnagrams("listen", "silent")); // true
+console.log("Q36:", areAnagrams("Dormitory", "Dirty room")); // true
+console.log("Q36:", areAnagrams("hello", "world")); // false
