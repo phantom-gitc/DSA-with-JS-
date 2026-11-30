@@ -632,3 +632,22 @@ function areAnagrams(str1, str2) {
 console.log("Q36:", areAnagrams("listen", "silent")); // true
 console.log("Q36:", areAnagrams("Dormitory", "Dirty room")); // true
 console.log("Q36:", areAnagrams("hello", "world")); // false
+
+
+// Q37: Remove all vowels from a string
+function removeVowels(str) {
+  let vowels = "aeiou";
+  let result = "";
+
+  for (let i = 0; i < str.length; i++) {
+    let ch = str[i];
+    if (!vowels.includes(ch.toLowerCase())) {
+      result += ch;
+    }
+  }
+
+  return result;
+}
+
+console.log("Q37:", removeVowels("JavaScript")); // JvScrpt
+console.log("Q37:", removeVowels("Hello World")); // Hll Wrld
