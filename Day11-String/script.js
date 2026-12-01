@@ -651,3 +651,23 @@ function removeVowels(str) {
 
 console.log("Q37:", removeVowels("JavaScript")); // JvScrpt
 console.log("Q37:", removeVowels("Hello World")); // Hll Wrld
+
+
+// Q38: Remove duplicate characters from a string
+function removeDuplicateCharacters(str) {
+  let seen = new Set();
+  let result = "";
+
+  for (let i = 0; i < str.length; i++) {
+    let ch = str[i];
+    if (!seen.has(ch)) {
+      seen.add(ch);
+      result += ch;
+    }
+  }
+
+  return result;
+}
+
+console.log("Q38:", removeDuplicateCharacters("programming")); // progamin
+console.log("Q38:", removeDuplicateCharacters("javascript")); // javscript
