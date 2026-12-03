@@ -671,3 +671,34 @@ function removeDuplicateCharacters(str) {
 
 console.log("Q38:", removeDuplicateCharacters("programming")); // progamin
 console.log("Q38:", removeDuplicateCharacters("javascript")); // javscript
+
+
+// Q39: Reverse only the letters in a string while keeping symbols in place
+function reverseOnlyLetters(str) {
+  let chars = str.split("");
+  let left = 0;
+  let right = chars.length - 1;
+
+  function isLetter(ch) {
+    return (ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z");
+  }
+
+  while (left < right) {
+    if (!isLetter(chars[left])) {
+      left++;
+    } else if (!isLetter(chars[right])) {
+      right--;
+    } else {
+      let temp = chars[left];
+      chars[left] = chars[right];
+      chars[right] = temp;
+      left++;
+      right--;
+    }
+  }
+
+  return chars.join("");
+}
+
+console.log("Q39:", reverseOnlyLetters("ab-cd")); // dc-ba
+console.log("Q39:", reverseOnlyLetters("a-bC-dEf-ghIj")); // j-Ih-gfE-dCba
