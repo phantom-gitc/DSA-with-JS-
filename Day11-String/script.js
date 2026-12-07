@@ -702,3 +702,20 @@ function reverseOnlyLetters(str) {
 
 console.log("Q39:", reverseOnlyLetters("ab-cd")); // dc-ba
 console.log("Q39:", reverseOnlyLetters("a-bC-dEf-ghIj")); // j-Ih-gfE-dCba
+
+
+// Q40: Check if a string contains every letter from a to z
+function isPangram(str) {
+  let letters = new Set();
+
+  for (let ch of str.toLowerCase()) {
+    if (ch >= "a" && ch <= "z") {
+      letters.add(ch);
+    }
+  }
+
+  return letters.size === 26;
+}
+
+console.log("Q40:", isPangram("The quick brown fox jumps over the lazy dog")); // true
+console.log("Q40:", isPangram("Hello world")); // false
