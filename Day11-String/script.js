@@ -719,3 +719,15 @@ function isPangram(str) {
 
 console.log("Q40:", isPangram("The quick brown fox jumps over the lazy dog")); // true
 console.log("Q40:", isPangram("Hello world")); // false
+
+
+// Q41: Reverse each word in a sentence while preserving word order
+function reverseEachWord(sentence) {
+  return sentence
+    .split(" ")
+    .map((word) => word.split("").reverse().join(""))
+    .join(" ");
+}
+
+console.log("Q41:", reverseEachWord("JavaScript is fun")); // tpircSavaJ si nuf
+console.log("Q41:", reverseEachWord("hello  world")); // olleh  dlrow
