@@ -731,3 +731,26 @@ function reverseEachWord(sentence) {
 
 console.log("Q41:", reverseEachWord("JavaScript is fun")); // tpircSavaJ si nuf
 console.log("Q41:", reverseEachWord("hello  world")); // olleh  dlrow
+
+
+// Q42: Compress a string by counting consecutive characters
+function compressString(str) {
+  if (str.length === 0) return "";
+
+  let compressed = "";
+  let count = 1;
+
+  for (let i = 1; i <= str.length; i++) {
+    if (i < str.length && str[i] === str[i - 1]) {
+      count++;
+    } else {
+      compressed += str[i - 1] + count;
+      count = 1;
+    }
+  }
+
+  return compressed;
+}
+
+console.log("Q42:", compressString("aaabbc")); // a3b2c1
+console.log("Q42:", compressString("abcc")); // a1b1c2
