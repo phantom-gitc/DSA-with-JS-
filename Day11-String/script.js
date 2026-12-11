@@ -847,3 +847,34 @@ linkedList.delete(20);
 console.log("Q43:", linkedList.toArray()); // [5, 10]
 console.log("Q43:", linkedList.contains(10)); // true
 console.log("Q43:", linkedList.size); // 2
+
+
+// Q44: Find the longest common substring between two strings
+function longestCommonSubstring(str1, str2) {
+  let previous = new Array(str2.length + 1).fill(0);
+  let longest = "";
+  let longestLength = 0;
+
+  for (let i = 1; i <= str1.length; i++) {
+    let current = new Array(str2.length + 1).fill(0);
+
+    for (let j = 1; j <= str2.length; j++) {
+      if (str1[i - 1] === str2[j - 1]) {
+        current[j] = previous[j - 1] + 1;
+
+        if (current[j] > longestLength) {
+          longestLength = current[j];
+          longest = str1.slice(i - longestLength, i);
+        }
+      }
+    }
+
+    previous = current;
+  }
+
+  return longest;
+}
+
+console.log("Q44:", longestCommonSubstring("GeeksforGeeks", "GeeksQuiz")); // Geeks
+console.log("Q44:", longestCommonSubstring("abcdef", "xyz")); // ""
+console.log("Q44:", longestCommonSubstring("banana", "ananas")); // anana
