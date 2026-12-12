@@ -878,3 +878,45 @@ function longestCommonSubstring(str1, str2) {
 console.log("Q44:", longestCommonSubstring("GeeksforGeeks", "GeeksQuiz")); // Geeks
 console.log("Q44:", longestCommonSubstring("abcdef", "xyz")); // ""
 console.log("Q44:", longestCommonSubstring("banana", "ananas")); // anana
+
+
+// Q45: Find a pattern in a string using Knuth-Morris-Pratt
+function findSubstringKMP(text, pattern) {
+  if (pattern.length === 0) return 0;
+
+  const lps = new Array(pattern.length).fill(0);
+  let prefixLength = 0;
+
+  for (let i = 1; i < pattern.length;) {
+    if (pattern[i] === pattern[prefixLength]) {
+      lps[i] = prefixLength + 1;
+      prefixLength++;
+      i++;
+    } else if (prefixLength > 0) {
+      prefixLength = lps[prefixLength - 1];
+    } else {
+      i++;
+    }
+  }
+
+  let textIndex = 0;
+  let patternIndex = 0;
+
+  while (textIndex < text.length) {
+    if (text[textIndex] === pattern[patternIndex]) {
+      textIndex++;
+      patternIndex++;
+      if (patternIndex === pattern.length) return textIndex - patternIndex;
+    } else if (patternIndex > 0) {
+      patternIndex = lps[patternIndex - 1];
+    } else {
+      textIndex++;
+    }
+  }
+
+  return -1;
+}
+
+console.log("Q45:", findSubstringKMP("abxabcabcaby", "abcaby")); // 6
+console.log("Q45:", findSubstringKMP("aaaaab", "aaab")); // 2
+console.log("Q45:", findSubstringKMP("javascript", "python")); // -1
