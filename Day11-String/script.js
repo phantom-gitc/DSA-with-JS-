@@ -920,3 +920,26 @@ function findSubstringKMP(text, pattern) {
 console.log("Q45:", findSubstringKMP("abxabcabcaby", "abcaby")); // 6
 console.log("Q45:", findSubstringKMP("aaaaab", "aaab")); // 2
 console.log("Q45:", findSubstringKMP("javascript", "python")); // -1
+
+
+// Q46: Remove every adjacent pair of equal characters until the string is stable
+const question46 = "Write a JavaScript function that repeatedly removes adjacent pairs of equal characters.";
+
+function removeAdjacentPairs(str) {
+  const stack = [];
+
+  for (const char of str) {
+    if (stack.length > 0 && stack[stack.length - 1] === char) {
+      stack.pop();
+    } else {
+      stack.push(char);
+    }
+  }
+
+  return stack.join("");
+}
+
+console.log("Q46:", question46);
+console.log("Q46:", removeAdjacentPairs("abba")); // ""
+console.log("Q46:", removeAdjacentPairs("aabbcc")); // ""
+console.log("Q46:", removeAdjacentPairs("abccba")); // ""
