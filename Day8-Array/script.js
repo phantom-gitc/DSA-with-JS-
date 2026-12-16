@@ -287,3 +287,18 @@ function countEvenAndOdd(arr) {
   return { even, odd };
 }
 console.log("Q15 Count Even and Odd:", countEvenAndOdd([1, 2, 3, 4, 5, 6, 7, 8, 9])); // { even: 4, odd: 5 }
+
+
+// ==========================================
+// Q16: Count the Frequency of Each Element
+// ==========================================
+function countFrequency(arr) {
+  let frequency = new Map();
+
+  for (let i = 0; i < arr.length; i++) {
+    frequency.set(arr[i], (frequency.get(arr[i]) || 0) + 1);
+  }
+
+  return frequency;
+}
+console.log("Q16 Element Frequencies:", countFrequency([1, 2, 2, 3, 1, 1])); // Map { 1 => 3, 2 => 2, 3 => 1 }
