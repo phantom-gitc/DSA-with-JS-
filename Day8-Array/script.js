@@ -335,3 +335,24 @@ function mergeSortedArrays(arr1, arr2) {
   return merged;
 }
 console.log("Q17 Merge Sorted Arrays:", mergeSortedArrays([1, 3, 5, 7], [2, 4, 6, 8])); // [1, 2, 3, 4, 5, 6, 7, 8]
+
+
+// ==========================================
+// Q18: Best Time to Buy and Sell Stock
+// ==========================================
+function maxStockProfit(prices) {
+  let lowestPrice = Infinity;
+  let maxProfit = 0;
+
+  for (let i = 0; i < prices.length; i++) {
+    if (prices[i] < lowestPrice) {
+      lowestPrice = prices[i];
+    } else {
+      maxProfit = Math.max(maxProfit, prices[i] - lowestPrice);
+    }
+  }
+
+  return maxProfit;
+}
+console.log("Q18 Maximum Stock Profit:", maxStockProfit([7, 1, 5, 3, 6, 4])); // 5
+console.log("Q18 No Profitable Trade:", maxStockProfit([7, 6, 4, 3, 1])); // 0
