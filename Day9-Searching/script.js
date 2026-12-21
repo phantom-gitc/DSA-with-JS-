@@ -222,3 +222,33 @@ function mySqrt(x) {
 }
 console.log("Q8 Sqrt of 16:", mySqrt(16)); // 4
 console.log("Q8 Sqrt of 28:", mySqrt(28)); // 5
+
+
+// Q9: Search in a Rotated Sorted Array (Binary Search)
+function searchInRotatedArray(arr, target) {
+  let start = 0;
+  let end = arr.length - 1;
+
+  while (start <= end) {
+    let mid = Math.floor((start + end) / 2);
+    if (arr[mid] === target) {
+      return mid;
+    }
+
+    if (arr[start] <= arr[mid]) {
+      if (arr[start] <= target && target < arr[mid]) {
+        end = mid - 1;
+      } else {
+        start = mid + 1;
+      }
+    } else if (arr[mid] < target && target <= arr[end]) {
+      start = mid + 1;
+    } else {
+      end = mid - 1;
+    }
+  }
+
+  return -1;
+}
+console.log("Q9 Search 0 in [4, 5, 6, 7, 0, 1, 2]:", searchInRotatedArray([4, 5, 6, 7, 0, 1, 2], 0)); // 4
+console.log("Q9 Search 3 in [4, 5, 6, 7, 0, 1, 2]:", searchInRotatedArray([4, 5, 6, 7, 0, 1, 2], 3)); // -1
