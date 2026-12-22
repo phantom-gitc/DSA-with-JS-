@@ -113,3 +113,12 @@ function isLeapYear(year) {
 }
 console.log("Conditionals Q5 (2024 is leap year):", isLeapYear(2024)); // true
 console.log("Conditionals Q5 (2023 is leap year):", isLeapYear(2023)); // false
+
+
+// Q10 (Conditionals 6): Check if a number is positive, negative, or zero
+function classifyNumber(num) {
+  if (num > 0) return "Positive";
+  if (num < 0) return "Negative";
+  return "Zero";
+}
+console.log("Conditionals Q6 (0 is):", classifyNumber(0));
