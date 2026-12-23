@@ -4,7 +4,7 @@ Mastering nested loops (`for` loops) through visual 2D patterns.
 
 ---
 
-## 📌 Summary of Patterns (Q1 to Q12)
+## 📌 Summary of Patterns (Q1 to Q13)
 
 | # | Pattern Name | Key Logic / Formula |
 | :---: | :--- | :--- |
@@ -20,6 +20,7 @@ Mastering nested loops (`for` loops) through visual 2D patterns.
 | **Q10** | Palindromic Number Pyramid | Spaces $\rightarrow$ count down $i \dots 1$ $\rightarrow$ count up $2 \dots i$. |
 | **Q11** | Butterfly Pattern | Left stars $i$, middle spaces $2(n - i)$, right stars $i$. Mirror for lower half. |
 | **Q12** | Hourglass Pattern | Inverted pyramid ($n \dots 1$) + Upright pyramid ($2 \dots n$). |
+| **Q13** | Hollow Pyramid | Print stars on both sloping edges and fill the entire base row. |
 
 ---
 

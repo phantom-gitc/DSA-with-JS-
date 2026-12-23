@@ -227,3 +227,23 @@ function printHourglass(n) {
 }
 console.log("\nQ12 Hourglass Pattern (4):");
 printHourglass(4);
+
+
+// ==========================================
+// Q13: Hollow Pyramid Pattern
+// ==========================================
+function printHollowPyramid(n) {
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    for (let j = 1; j <= 2 * n - 1; j++) {
+      if (i === n || j === n - i + 1 || j === n + i - 1) {
+        row += "* ";
+      } else {
+        row += "  ";
+      }
+    }
+    console.log(row.trimEnd());
+  }
+}
+console.log("\nQ13 Hollow Pyramid (5):");
+printHollowPyramid(5);
