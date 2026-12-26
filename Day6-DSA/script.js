@@ -65,3 +65,20 @@ function calculate(num1, num2, operator) {
 console.log("Q3 Calculator (10 + 5):", calculate(10, 5, "+"));
 console.log("Q3 Calculator (10 / 2):", calculate(10, 2, "/"));
 console.log("Q3 Calculator (10 * 3):", calculate(10, 3, "*"));
+
+
+// Q4: Count Digits using Do-While
+function countDigits(number) {
+  let remaining = Math.abs(number);
+  let count = 0;
+
+  do {
+    count++;
+    remaining = Math.floor(remaining / 10);
+  } while (remaining > 0);
+
+  return count;
+}
+
+console.log("Q4 Count Digits (5832):", countDigits(5832));
+console.log("Q4 Count Digits (0):", countDigits(0));
