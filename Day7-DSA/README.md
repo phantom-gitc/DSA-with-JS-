@@ -4,7 +4,7 @@ Mastering nested loops (`for` loops) through visual 2D patterns.
 
 ---
 
-## 📌 Summary of Patterns (Q1 to Q14)
+## 📌 Summary of Patterns (Q1 to Q15)
 
 | # | Pattern Name | Key Logic / Formula |
 | :---: | :--- | :--- |
@@ -22,6 +22,7 @@ Mastering nested loops (`for` loops) through visual 2D patterns.
 | **Q12** | Hourglass Pattern | Inverted pyramid ($n \dots 1$) + Upright pyramid ($2 \dots n$). |
 | **Q13** | Hollow Pyramid | Print stars on both sloping edges and fill the entire base row. |
 | **Q14** | Hollow Diamond | Print both sloping edges in the upper and lower halves. |
+| **Q15** | Pascal's Triangle | Each value is the sum of the two values above it; calculate each row using the binomial coefficient recurrence. |
 
 ---
 

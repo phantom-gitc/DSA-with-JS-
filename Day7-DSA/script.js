@@ -278,3 +278,21 @@ function printHollowDiamond(n) {
 }
 console.log("\nQ14 Hollow Diamond (4):");
 printHollowDiamond(4);
+
+
+// ==========================================
+// Q15: Pascal's Triangle
+// ==========================================
+function printPascalsTriangle(n) {
+  for (let i = 0; i < n; i++) {
+    let row = "";
+    let value = 1;
+    for (let j = 0; j <= i; j++) {
+      row += value + " ";
+      value = (value * (i - j)) / (j + 1);
+    }
+    console.log(row.trimEnd());
+  }
+}
+console.log("\nQ15 Pascal's Triangle (5):");
+printPascalsTriangle(5);
