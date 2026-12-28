@@ -356,3 +356,26 @@ function maxStockProfit(prices) {
 }
 console.log("Q18 Maximum Stock Profit:", maxStockProfit([7, 1, 5, 3, 6, 4])); // 5
 console.log("Q18 No Profitable Trade:", maxStockProfit([7, 6, 4, 3, 1])); // 0
+
+
+// ==========================================
+// Q19: Length of the Longest Consecutive Sequence
+// ==========================================
+function longestConsecutiveLength(arr) {
+  let numbers = new Set(arr);
+  let longest = 0;
+
+  for (let number of numbers) {
+    if (!numbers.has(number - 1)) {
+      let length = 1;
+      while (numbers.has(number + length)) {
+        length++;
+      }
+      longest = Math.max(longest, length);
+    }
+  }
+
+  return longest;
+}
+console.log("Q19 Longest Consecutive Sequence:", longestConsecutiveLength([100, 4, 200, 1, 3, 2])); // 4
+console.log("Q19 Empty Array:", longestConsecutiveLength([])); // 0
