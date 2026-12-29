@@ -82,3 +82,20 @@ function countDigits(number) {
 
 console.log("Q4 Count Digits (5832):", countDigits(5832));
 console.log("Q4 Count Digits (0):", countDigits(0));
+
+
+// Q5: Factorial using a For Loop
+function factorial(number) {
+  if (!Number.isInteger(number) || number < 0) {
+    return "Factorial is not defined for negative or non-integer numbers";
+  }
+
+  let result = 1;
+  for (let i = 2; i <= number; i++) {
+    result *= i;
+  }
+  return result;
+}
+
+console.log("Q5 Factorial (5):", factorial(5));
+console.log("Q5 Factorial (0):", factorial(0));
