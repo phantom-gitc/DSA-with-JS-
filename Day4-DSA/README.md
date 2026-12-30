@@ -19,6 +19,7 @@ Fundamental loop practice questions in JavaScript (for loops, math logic, series
 | **Q9** | **Perfect Number Check** | Check if sum of proper divisors of $N$ equals $N$ (e.g. $6, 28$). |
 | **Q10** | **GCD / HCF of Two Numbers** | Find the Greatest Common Divisor of two integers using loops. |
 | **Q11** | **Print Primes in Range (1 to N)** | Print all prime numbers from $1$ up to $N$. |
+| **Q12** | **Armstrong Number Check** | Check whether $N$ equals the sum of each digit raised to the number of digits (e.g. $153$). |
 
 ---
 

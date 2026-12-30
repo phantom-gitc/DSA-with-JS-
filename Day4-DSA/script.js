@@ -159,3 +159,22 @@ function primesInRange(n) {
 }
 
 console.log("Q11:", primesInRange(20)); // [2, 3, 5, 7, 11, 13, 17, 19]
+
+
+// Q12: Check if a Number is an Armstrong Number
+function isArmstrongNumber(n) {
+  if (n < 0) return false;
+
+  const digits = String(n).split("");
+  const power = digits.length;
+  let sum = 0;
+
+  for (const digit of digits) {
+    sum += Math.pow(Number(digit), power);
+  }
+
+  return sum === n;
+}
+
+console.log("Q12:", isArmstrongNumber(153)); // true (1^3 + 5^3 + 3^3 = 153)
+console.log("Q12:", isArmstrongNumber(123)); // false
