@@ -405,3 +405,30 @@ function productExceptSelf(arr) {
 }
 console.log("Q20 Product Except Self:", productExceptSelf([1, 2, 3, 4])); // [24, 12, 8, 6]
 console.log("Q20 With Zero:", productExceptSelf([-1, 1, 0, -3, 3])); // [0, 0, 9, 0, 0]
+
+
+// ==========================================
+// Q21: Find Majority Element (Boyer-Moore Voting Algorithm)
+// ==========================================
+function findMajorityElement(arr) {
+  let candidate = null;
+  let count = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    if (count === 0) {
+      candidate = arr[i];
+    }
+    count += arr[i] === candidate ? 1 : -1;
+  }
+
+  let frequency = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === candidate) {
+      frequency++;
+    }
+  }
+
+  return frequency > arr.length / 2 ? candidate : null;
+}
+console.log("Q21 Majority Element:", findMajorityElement([2, 2, 1, 1, 1, 2, 2])); // 2
+console.log("Q21 No Majority Element:", findMajorityElement([1, 2, 3, 4])); // null
