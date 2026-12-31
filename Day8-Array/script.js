@@ -379,3 +379,29 @@ function longestConsecutiveLength(arr) {
 }
 console.log("Q19 Longest Consecutive Sequence:", longestConsecutiveLength([100, 4, 200, 1, 3, 2])); // 4
 console.log("Q19 Empty Array:", longestConsecutiveLength([])); // 0
+
+
+// ==========================================
+// Q20: Product of Array Except Self
+// ==========================================
+function productExceptSelf(arr) {
+  let n = arr.length;
+  let result = new Array(n).fill(1);
+
+  let prefix = 1;
+  for (let i = 0; i < n; i++) {
+    result[i] = prefix;
+    prefix *= arr[i];
+  }
+
+  let suffix = 1;
+  for (let i = n - 1; i >= 0; i--) {
+    result[i] *= suffix;
+    if (result[i] === 0) result[i] = 0;
+    suffix *= arr[i];
+  }
+
+  return result;
+}
+console.log("Q20 Product Except Self:", productExceptSelf([1, 2, 3, 4])); // [24, 12, 8, 6]
+console.log("Q20 With Zero:", productExceptSelf([-1, 1, 0, -3, 3])); // [0, 0, 9, 0, 0]
