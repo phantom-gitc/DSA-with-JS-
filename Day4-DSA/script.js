@@ -178,3 +178,21 @@ function isArmstrongNumber(n) {
 
 console.log("Q12:", isArmstrongNumber(153)); // true (1^3 + 5^3 + 3^3 = 153)
 console.log("Q12:", isArmstrongNumber(123)); // false
+
+
+// Q13: Find LCM (Least Common Multiple) of Two Numbers
+function findLCM(num1, num2) {
+  if (num1 === 0 || num2 === 0) return 0;
+
+  let a = Math.abs(num1);
+  let b = Math.abs(num2);
+  let start = Math.max(a, b);
+
+  for (let multiple = start; ; multiple += start) {
+    if (multiple % a === 0 && multiple % b === 0) {
+      return multiple;
+    }
+  }
+}
+
+console.log("Q13:", findLCM(12, 18)); // 36

@@ -20,6 +20,7 @@ Fundamental loop practice questions in JavaScript (for loops, math logic, series
 | **Q10** | **GCD / HCF of Two Numbers** | Find the Greatest Common Divisor of two integers using loops. |
 | **Q11** | **Print Primes in Range (1 to N)** | Print all prime numbers from $1$ up to $N$. |
 | **Q12** | **Armstrong Number Check** | Check whether $N$ equals the sum of each digit raised to the number of digits (e.g. $153$). |
+| **Q13** | **LCM of Two Numbers** | Find the Least Common Multiple of two integers using loops (e.g. $\operatorname{LCM}(12, 18) = 36$). |
 
 ---
 
