@@ -186,3 +186,34 @@ console.log("Q6 Sorted 0s, 1s, 2s:", sort012([2, 0, 2, 1, 1, 0])); // [0, 0, 1, 
 
 // Q7: Insertion Sort on Nearly Sorted Array
 console.log("Q7 Insertion Sort (nearly sorted):", insertionSort([2, 1, 3, 5, 4])); // [1, 2, 3, 4, 5]
+
+
+// Q8: Merge Sort
+function mergeSort(arr) {
+  if (arr.length <= 1) return arr;
+
+  const middle = Math.floor(arr.length / 2);
+  const left = mergeSort(arr.slice(0, middle));
+  const right = mergeSort(arr.slice(middle));
+  const sorted = [];
+
+  let leftIndex = 0;
+  let rightIndex = 0;
+
+  while (leftIndex < left.length && rightIndex < right.length) {
+    if (left[leftIndex] <= right[rightIndex]) {
+      sorted.push(left[leftIndex]);
+      leftIndex++;
+    } else {
+      sorted.push(right[rightIndex]);
+      rightIndex++;
+    }
+  }
+
+  return sorted
+    .concat(left.slice(leftIndex))
+    .concat(right.slice(rightIndex));
+}
+
+console.log("Q8 Merge Sort:", mergeSort([38, 27, 43, 3, 9, 82, 10]));
+// [3, 9, 10, 27, 38, 43, 82]
